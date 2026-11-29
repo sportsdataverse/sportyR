@@ -3,6 +3,29 @@ skip_on_cran()
 # ggplot2::is_ggplot() is only exported by ggplot2 >= 3.5.2
 inherits_ggplot <- function(x) inherits(x, "ggplot")
 
+# The bounding box of every polygon layer that carries x and y data (the yard
+# number layers are ggfittext boxes without them)
+layer_extents <- function(plot) {
+  boxes <- lapply(plot$layers, function(layer) {
+    d <- layer$data
+    if (!is.data.frame(d) || !all(c("x", "y") %in% names(d))) {
+      return(NULL)
+    }
+    data.frame(
+      x_min = min(d$x), x_max = max(d$x), y_min = min(d$y), y_max = max(d$y)
+    )
+  })
+  do.call(rbind, boxes)
+}
+
+# Whether any layer has exactly the given bounding box
+has_layer_extent <- function(extents, x_min, x_max, y_min, y_max) {
+  any(
+    abs(extents$x_min - x_min) < 1e-6 & abs(extents$x_max - x_max) < 1e-6 &
+      abs(extents$y_min - y_min) < 1e-6 & abs(extents$y_max - y_max) < 1e-6
+  )
+}
+
 flag_football_leagues <- c(
   "nfl_flag", "ifaf", "ifaf7", "nfhs_a", "nfhs_b", "nfhs_c", "nfhs_d"
 )
@@ -45,6 +68,14 @@ test_that(
 
     # 30 yd wide (plus the 4 in sidelines)
     expect_equal(diff(plot_limits$y.range), 30 + 2 * 0.1111, tolerance = 1e-3)
+
+    # The limits come from the league dimensions, so also check what is drawn:
+    # each half of the 50 x 30 yd field, and each 10 yd end zone
+    extents <- layer_extents(geom_flag_football("nfl_flag"))
+    expect_true(has_layer_extent(extents, 0, 25, -15, 15))
+    expect_true(has_layer_extent(extents, -25, 0, -15, 15))
+    expect_true(has_layer_extent(extents, 25, 35, -15, 15))
+    expect_true(has_layer_extent(extents, -35, -25, -15, 15))
   }
 )
 
@@ -107,6 +138,22 @@ test_that(
     # apron, field, end zones, sidelines and end lines remain
     expect_lt(no_lines_layers, default_layers)
     expect_gt(no_lines_layers, 0)
+
+    # What remains that is thinner than 0.2 yd must be the six boundary lines
+    # (four half sidelines, two end lines), so no thin marking type survives
+    thin_layers <- function(plot) {
+      extents <- layer_extents(plot)
+      sum(pmin(
+        extents$x_max - extents$x_min, extents$y_max - extents$y_min
+      ) < 0.2)
+    }
+    expect_equal(
+      thin_layers(
+        geom_flag_football("nfl_flag", field_updates = list(line_thickness = 0))
+      ),
+      6
+    )
+    expect_gt(thin_layers(geom_flag_football("nfl_flag")), 6)
   }
 )
 
