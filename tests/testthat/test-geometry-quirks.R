@@ -563,3 +563,42 @@ test_that("geom_basketball(\"custom\") draws", {
     expect_no_error(ggplot2::ggplotGrob(suppressWarnings(geom("custom"))))
   }
 })
+
+test_that("baseball_catchers_box() accepts every shape alias", {
+  # Each alias maps to either the rectangle or the trapezoid
+  for (shape in c(
+    "rect", "rectangle", "rectangular", "trap", "trapezoid", "trapezoidal"
+  )) {
+    expect_s3_class(
+      baseball_catchers_box(
+        catchers_box_depth = 3,
+        catchers_box_width = 4,
+        catchers_box_shape = shape
+      ),
+      "data.frame"
+    )
+  }
+
+  # An unknown shape reports itself and then fails
+  expect_error(
+    expect_message(
+      baseball_catchers_box(catchers_box_shape = "circle"),
+      "not a valid shape"
+    )
+  )
+})
+
+test_that("lacrosse_face_off_marker() handles every shape", {
+  for (shape in c("O", "X", "square")) {
+    marker <- lacrosse_face_off_marker(
+      shape = shape,
+      feature_thickness = 0.1,
+      side_length = 1,
+      feature_radius = 1
+    )
+    expect_gt(nrow(marker), 0)
+  }
+
+  # An unknown shape draws nothing
+  expect_equal(nrow(lacrosse_face_off_marker(shape = "triangle")), 0)
+})
