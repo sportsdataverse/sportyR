@@ -565,39 +565,64 @@ test_that("geom_basketball(\"custom\") draws", {
 })
 
 test_that("baseball_catchers_box() accepts every shape alias", {
-  # Each alias maps to either the rectangle or the trapezoid
-  for (shape in c(
-    "rect", "rectangle", "rectangular", "trap", "trapezoid", "trapezoidal"
-  )) {
-    expect_s3_class(
-      baseball_catchers_box(
-        catchers_box_depth = 3,
-        catchers_box_width = 4,
-        catchers_box_shape = shape
-      ),
-      "data.frame"
+  catchers_box <- function(shape) {
+    baseball_catchers_box(
+      catchers_box_depth = 3,
+      catchers_box_width = 4,
+      catchers_box_shape = shape
     )
   }
 
-  # An unknown shape reports itself and then fails
-  expect_error(
-    expect_message(
-      baseball_catchers_box(catchers_box_shape = "circle"),
-      "not a valid shape"
-    )
+  # Each rectangle alias gives the same box, as does each trapezoid alias, and
+  # the two shapes differ
+  rectangle <- catchers_box("rectangle")
+  for (shape in c("rect", "rectangular", "RECT")) {
+    expect_equal(catchers_box(shape), rectangle, info = shape)
+  }
+
+  trapezoid <- catchers_box("trapezoid")
+  for (shape in c("trap", "trapezoidal", "TRAP")) {
+    expect_equal(catchers_box(shape), trapezoid, info = shape)
+  }
+
+  expect_false(isTRUE(all.equal(rectangle, trapezoid)))
+
+  # An unknown shape reports itself, and then fails
+  expect_message(
+    try(baseball_catchers_box(catchers_box_shape = "circle"), silent = TRUE),
+    "not a valid shape"
+  )
+  suppressMessages(
+    expect_error(baseball_catchers_box(catchers_box_shape = "circle"))
   )
 })
 
 test_that("lacrosse_face_off_marker() handles every shape", {
-  for (shape in c("O", "X", "square")) {
-    marker <- lacrosse_face_off_marker(
+  marker <- function(shape) {
+    lacrosse_face_off_marker(
       shape = shape,
       feature_thickness = 0.1,
       side_length = 1,
       feature_radius = 1
     )
-    expect_gt(nrow(marker), 0)
   }
+
+  circle <- marker("O")
+  x_shape <- marker("X")
+  square <- marker("square")
+
+  # Each shape has its own geometry: a square has four corners (and a closing
+  # point), and a circle has far more vertices than an X
+  expect_gt(nrow(circle), nrow(x_shape))
+  expect_gt(nrow(x_shape), nrow(square))
+  expect_false(isTRUE(all.equal(circle, x_shape)))
+  expect_false(isTRUE(all.equal(x_shape, square)))
+
+  # The circle has the requested radius, and the shape name is not case
+  # sensitive
+  expect_equal(max(circle$x), 1, tolerance = 1e-6)
+  expect_equal(marker("o"), circle)
+  expect_equal(marker("SQUARE"), square)
 
   # An unknown shape draws nothing
   expect_equal(nrow(lacrosse_face_off_marker(shape = "triangle")), 0)
