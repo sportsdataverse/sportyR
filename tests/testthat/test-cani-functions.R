@@ -90,16 +90,27 @@ test_that(
 
 test_that("cani_color_league_features() works for every sport and league", {
   # nfl_flag is only plottable as flag football, so no sport name is needed
-  expect_message(cani_color_league_features("nfl_flag"))
-  expect_message(cani_color_league_features("ifaf"))
+  expect_message(
+    cani_color_league_features("nfl_flag"),
+    "viable plotting features to color for NFL_FLAG flag_football"
+  )
+  expect_message(
+    cani_color_league_features("ifaf"),
+    "viable plotting features to color for IFAF flag_football"
+  )
 
   # Every sport-league pair, so that each sport's branch of the feature lookup
   # is used. A league shared by several sports needs the sport name, while any
   # other league does not
   for (sport in names(surface_dimensions)) {
     for (league in setdiff(names(surface_dimensions[[sport]]), "custom")) {
+      # The message names the league and sport, and lists the features
       expect_message(
         cani_color_league_features(league, sport),
+        paste0(
+          "viable plotting features to color for ", toupper(league), " ", sport,
+          ":\\n.*plot_background"
+        ),
         info = paste(sport, league)
       )
     }
@@ -128,4 +139,8 @@ test_that("cani_plot_sport() returns correct message for a one-league sport", {
       "for the following league: WCF"
     )
   )
+})
+
+test_that("sport_feature_colors() returns NULL for an unsupported sport", {
+  expect_null(sport_feature_colors("not_a_sport"))
 })
