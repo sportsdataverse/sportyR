@@ -229,19 +229,24 @@ geom_flag_football <- function(league,
   # Each feature below is drawn on the offensive (+x) side and reflected over
   # the y axis (reflect_x = TRUE) to the defensive side. Features that are also
   # reflected across the x axis (reflect_y = TRUE) are symmetric about both axes
+  # Area fills (the apron, field and end zones) are outlined in their own color
+  # so that no seams show between them. Markings are not, so that a line is
+  # drawn at exactly the thickness the rule book gives it (and a line with no
+  # thickness is not drawn at all)
   add_flag_feature <- function(plot,
                                feature,
                                color,
                                x_anchor = 0,
                                y_anchor = 0,
-                               reflect_y = FALSE) {
+                               reflect_y = FALSE,
+                               outline = FALSE) {
     add_feature(
       plot,
       x_anchor = x_anchor,
       y_anchor = y_anchor,
       feature_df = feature,
       feature_color = color,
-      feature_outline_color = color,
+      feature_outline_color = if (outline) color else "#ffffff00",
       reflect_x = TRUE,
       reflect_y = reflect_y,
       x_trans = x_trans,
@@ -254,14 +259,16 @@ geom_flag_football <- function(league,
   field_plot <- add_flag_feature(
     field_plot,
     field_features$field_apron,
-    feature_colors$field_apron
+    feature_colors$field_apron,
+    outline = TRUE
   )
 
   #### Field ####
   field_plot <- add_flag_feature(
     field_plot,
     field_features$half_field,
-    feature_colors$field
+    feature_colors$field,
+    outline = TRUE
   )
 
   #### End Zones ####
@@ -269,7 +276,8 @@ geom_flag_football <- function(league,
     field_plot,
     field_features$endzone,
     feature_colors$endzone,
-    x_anchor = half_length
+    x_anchor = half_length,
+    outline = TRUE
   )
 
   #### Sidelines ####
