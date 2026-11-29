@@ -335,6 +335,7 @@ cani_color_league_features <- function(league_code, sport_name = NULL) {
       sport_name,
       "baseball" = baseball_features_set_colors(),
       "basketball" = basketball_features_set_colors(),
+      "curling" = curling_features_set_colors(),
       "flag_football" = flag_football_features_set_colors(),
       "football" = football_features_set_colors(),
       "hockey" = hockey_features_set_colors(),
@@ -342,6 +343,10 @@ cani_color_league_features <- function(league_code, sport_name = NULL) {
       "soccer" = soccer_features_set_colors(),
       "softball" = softball_features_set_colors(),
       "tennis" = tennis_features_set_colors(),
+      "volleyball" = volleyball_features_set_colors(),
+      # Every supported sport has a branch above, so this default cannot be
+      # reached
+      # nocov start
       stop(
         glue::glue(
           "Sorry, {toupper(league_code)} is not a viable league to plot ",
@@ -350,6 +355,7 @@ cani_color_league_features <- function(league_code, sport_name = NULL) {
           "package"
         )
       )
+      # nocov end
     )
 
     # Get the names of the features
@@ -374,6 +380,7 @@ cani_color_league_features <- function(league_code, sport_name = NULL) {
           sport_name,
           "baseball" = baseball_features_set_colors(),
           "basketball" = basketball_features_set_colors(),
+          "curling" = curling_features_set_colors(),
           "flag_football" = flag_football_features_set_colors(),
           "football" = football_features_set_colors(),
           "hockey" = hockey_features_set_colors(),
@@ -381,6 +388,10 @@ cani_color_league_features <- function(league_code, sport_name = NULL) {
           "soccer" = soccer_features_set_colors(),
           "softball" = softball_features_set_colors(),
           "tennis" = tennis_features_set_colors(),
+          "volleyball" = volleyball_features_set_colors(),
+          # Every supported sport has a branch above, so this default cannot be
+          # reached
+          # nocov start
           stop(
             glue::glue(
               "Sorry, {tolower(sport_name)} is not a viable sport to plot ",
@@ -390,6 +401,7 @@ cani_color_league_features <- function(league_code, sport_name = NULL) {
               "the package"
             )
           )
+          # nocov end
         )
 
         # Get the names of the features
