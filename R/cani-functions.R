@@ -245,8 +245,7 @@ cani_plot_sport <- function(sport_code) {
 
 #' Get the Feature Colors for a Sport
 #'
-#' @param sport_name The name of the sport, as it appears in the surface
-#'   dimensions data
+#' @param sport_name The name of the sport (case-insensitive)
 #'
 #' @return The named list of feature colors for the sport, or \code{NULL} if
 #'   the sport is not supported
@@ -254,7 +253,7 @@ cani_plot_sport <- function(sport_code) {
 #' @noRd
 sport_feature_colors <- function(sport_name) {
   switch(
-    sport_name,
+    tolower(sport_name),
     "baseball" = baseball_features_set_colors(),
     "basketball" = basketball_features_set_colors(),
     "curling" = curling_features_set_colors(),
