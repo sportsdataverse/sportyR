@@ -88,6 +88,12 @@ test_that(
   }
 )
 
+test_that("cani_color_league_features() works for flag football leagues", {
+  # nfl_flag is only plottable as flag football, so no sport name is needed
+  expect_message(cani_color_league_features("nfl_flag"))
+  expect_message(cani_color_league_features("ifaf"))
+})
+
 test_that("cani_color_league_features() returns error with bad league", {
   # Test to make sure that proper error messages are returned when a bad league
   # code is supplied

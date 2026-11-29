@@ -109,3 +109,48 @@ test_that(
     expect_gt(no_lines_layers, 0)
   }
 )
+
+test_that(
+  "every flag football display range alias shows the right part of the field", {
+    x_range <- function(display_range) {
+      ggplot2::ggplot_build(
+        geom_flag_football("ifaf", display_range = display_range)
+      )$layout$panel_params[[1]]$x.range
+    }
+
+    full <- x_range("full")
+
+    for (alias in c("offense", "offence", "offensive_half_field")) {
+      # The TV-right half starts at midfield and ends where the full field does
+      expect_equal(x_range(alias), c(0, full[2]), tolerance = 1e-6)
+    }
+
+    for (alias in c("defense", "defence", "defensive_half_field")) {
+      expect_equal(x_range(alias), c(full[1], 0), tolerance = 1e-6)
+    }
+
+    # The in-bounds range is the full field without the apron
+    for (alias in c("in_bounds_only", "in bounds only")) {
+      expect_equal(x_range(alias), c(-35.1111, 35.1111), tolerance = 1e-4)
+    }
+
+    # An unknown display range falls back to the full field
+    expect_equal(x_range("not a range"), full, tolerance = 1e-6)
+  }
+)
+
+test_that(
+  "geom_flag_football() honors user-supplied limits in the requested units", {
+    # Limits are given in the units the plot is drawn in (here feet)
+    p <- geom_flag_football(
+      "nfl_flag",
+      field_units = "ft",
+      xlims = c(-30, 30),
+      ylims = c(-15, 15)
+    )
+    panel <- ggplot2::ggplot_build(p)$layout$panel_params[[1]]
+
+    expect_equal(panel$x.range, c(-30, 30), tolerance = 1e-6)
+    expect_equal(panel$y.range, c(-15, 15), tolerance = 1e-6)
+  }
+)
