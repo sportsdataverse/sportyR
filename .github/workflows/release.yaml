@@ -32,9 +32,10 @@ on:
 
 name: release
 
-# Never run two releases at once; queue rather than cancel so no merge is skipped
+# Never run two releases at once; queue rather than cancel. Dry runs and runs
+# from other branches get their own group, so they can't replace a queued release
 concurrency:
-  group: release
+  group: release-${{ github.ref }}-${{ inputs.dry_run }}
   cancel-in-progress: false
 
 permissions:
