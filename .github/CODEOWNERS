@@ -9,6 +9,8 @@
 /tests/testthat/*-basketball.R      @rossdrucker
 /R/*-curling.R                      @rossdrucker
 /tests/testthat/*-curling.R         @rossdrucker
+/R/*-flag-football.R                @rossdrucker
+/tests/testthat/*-flag-football.R   @rossdrucker
 /R/*-football.R                     @rossdrucker
 /tests/testthat/*-football.R        @rossdrucker
 /R/*-hockey.R                       @rossdrucker
