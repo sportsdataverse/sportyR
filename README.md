@@ -29,8 +29,8 @@ package aims to make this easy regardless of sport needed to be plotted.
 
 This repository contains code necessary to draw scale versions of
 playing surfaces to visualize play-by-play data for baseball,
-basketball, curling, football, hockey, lacrosse, soccer, softball,
-tennis, and volleyball in **R**. For the **Python** version of this
+basketball, curling, flag football, football, hockey, lacrosse, soccer,
+softball, tennis, and volleyball in **R**. For the **Python** version of this
 package, click [here](https://github.com/sportsdataverse/sportypy). For
 the **JavaScript / TypeScript** version, see
 [`@sportsdataverse/sporty`](https://www.npmjs.com/package/@sportsdataverse/sporty)
@@ -219,6 +219,13 @@ parentheses):
 | Basketball |               NFHS               |         `ft`          |
 | Basketball |               WNBA               |         `ft`          |
 |  Curling   |  WCF (World Curling Federation)  |         `ft`          |
+| Flag Football | IFAF (5 on 5) | `yd` |
+| Flag Football | IFAF (7 on 7) | `yd` |
+| Flag Football | NFHS Diagram 1 (High School, 80 x 40 yd) | `yd` |
+| Flag Football | NFHS Diagram 2 (High School, 100 x 40 yd) | `yd` |
+| Flag Football | NFHS Diagram 3 (High School, 100 x 53 1/3 yd) | `yd` |
+| Flag Football | NFHS Diagram 4 (High School, 80 x 53 1/3 yd) | `yd` |
+| Flag Football | NFL FLAG | `yd` |
 |  Football  |               CFL                |         `yd`          |
 |  Football  |               NCAA               |         `yd`          |
 |  Football  | NFHS11 (High School, 11 players) |         `yd`          |

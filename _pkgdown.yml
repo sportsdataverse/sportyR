@@ -156,6 +156,7 @@ reference:
     - "`geom_baseball`"
     - "`geom_basketball`"
     - "`geom_curling`"
+    - "`geom_flag_football`"
     - "`geom_football`"
     - "`geom_hockey`"
     - "`geom_lacrosse`"
