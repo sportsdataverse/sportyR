@@ -58,11 +58,35 @@ test_that("every display range alias plots for every sport", {
     # A sport with no aliases would mean the search above is broken
     expect_gt(length(aliases), 0)
 
+    full_limits <- geom_fn(sport_leagues[[sport]])$coordinates$limits
+
     # An unrecognised range is not an alias, and takes the default branch, which
     # shows the full surface
-    for (alias in c(aliases, "not_a_display_range")) {
+    unknown_plot <- geom_fn(
+      sport_leagues[[sport]],
+      display_range = "not_a_display_range"
+    )
+    expect_equal(unknown_plot$coordinates$limits, full_limits, info = sport)
+
+    # Every alias shows a non-empty part of the full surface
+    for (alias in aliases) {
       plot <- geom_fn(sport_leagues[[sport]], display_range = alias)
       expect_true(inherits(plot, "ggplot"), info = paste(sport, alias))
+
+      limits <- plot$coordinates$limits
+      for (axis in c("x", "y")) {
+        expect_gt(diff(limits[[axis]]), 0, label = paste(sport, alias, axis))
+        expect_gte(
+          min(limits[[axis]]),
+          min(full_limits[[axis]]) - 1e-6,
+          label = paste(sport, alias, axis)
+        )
+        expect_lte(
+          max(limits[[axis]]),
+          max(full_limits[[axis]]) + 1e-6,
+          label = paste(sport, alias, axis)
+        )
+      }
     }
   }
 })
