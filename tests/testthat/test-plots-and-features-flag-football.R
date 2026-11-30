@@ -159,30 +159,40 @@ test_that(
 
 test_that(
   "every flag football display range alias shows the right part of the field", {
-    x_range <- function(display_range) {
-      ggplot2::ggplot_build(
+    limits <- function(display_range) {
+      panel <- ggplot2::ggplot_build(
         geom_flag_football("ifaf", display_range = display_range)
-      )$layout$panel_params[[1]]$x.range
+      )$layout$panel_params[[1]]
+      list(x = panel$x.range, y = panel$y.range)
     }
 
-    full <- x_range("full")
+    # The IFAF field is 50 x 25 yd with 10 yd end zones and 0.1111 yd boundary
+    # lines. The full view adds 5 yd of apron, so the expected limits are
+    # written out here rather than taken from the geom
+    full <- limits("full")
+    expect_equal(full$x, c(-40.1111, 40.1111), tolerance = 1e-4)
+    expect_equal(full$y, c(-17.6111, 17.6111), tolerance = 1e-4)
 
+    # Every in-bounds range keeps the full width of the field
     for (alias in c("offense", "offence", "offensive_half_field")) {
       # The TV-right half starts at midfield and ends where the full field does
-      expect_equal(x_range(alias), c(0, full[2]), tolerance = 1e-6)
+      expect_equal(limits(alias)$x, c(0, full$x[2]), tolerance = 1e-6)
+      expect_equal(limits(alias)$y, full$y, tolerance = 1e-6)
     }
 
     for (alias in c("defense", "defence", "defensive_half_field")) {
-      expect_equal(x_range(alias), c(full[1], 0), tolerance = 1e-6)
+      expect_equal(limits(alias)$x, c(full$x[1], 0), tolerance = 1e-6)
+      expect_equal(limits(alias)$y, full$y, tolerance = 1e-6)
     }
 
-    # The in-bounds range is the full field without the apron
+    # The in-bounds range is the full field without the apron, in both axes
     for (alias in c("in_bounds_only", "in bounds only")) {
-      expect_equal(x_range(alias), c(-35.1111, 35.1111), tolerance = 1e-4)
+      expect_equal(limits(alias)$x, c(-35.1111, 35.1111), tolerance = 1e-4)
+      expect_equal(limits(alias)$y, c(-12.6111, 12.6111), tolerance = 1e-4)
     }
 
     # An unknown display range falls back to the full field
-    expect_equal(x_range("not a range"), full, tolerance = 1e-6)
+    expect_equal(limits("not a range"), full, tolerance = 1e-6)
   }
 )
 
