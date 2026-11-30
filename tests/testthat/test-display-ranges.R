@@ -74,6 +74,15 @@ test_that("every display range alias plots for every sport", {
       expect_true(inherits(plot, "ggplot"), info = paste(sport, alias))
 
       limits <- plot$coordinates$limits
+
+      # Only the full surface alias shows the full surface, so any other alias
+      # that does has stopped cropping the plot
+      if (alias != "full") {
+        expect_false(
+          isTRUE(all.equal(limits, full_limits)),
+          label = paste(sport, alias, "shows the full surface")
+        )
+      }
       for (axis in c("x", "y")) {
         expect_gt(diff(limits[[axis]]), 0, label = paste(sport, alias, axis))
         expect_gte(
