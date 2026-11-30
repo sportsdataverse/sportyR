@@ -10,7 +10,7 @@
 
     <a class="navbar-brand me-2" href="index.html">sportyR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,7 +87,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="logo.png" class="logo" alt=""><h1>Contributing to sportyR</h1>
-      <small class="dont-index">Source: <a href="https://github.com/sportsdataverse/sportyR/blob/main/CONTRIBUTING.md" class="external-link"><code>CONTRIBUTING.md</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sportsdataverse/sportyR/blob/v2.4.6/CONTRIBUTING.md" class="external-link"><code>CONTRIBUTING.md</code></a></small>
     </div>
 
 <div id="contributing-to-sportyr" class="section level1">
@@ -172,12 +172,13 @@
 </ul></div>
 <div class="section level3">
 <h3 id="pr-titles-and-releases">PR Titles and Releases<a class="anchor" aria-label="anchor" href="#pr-titles-and-releases"></a></h3>
-<p>PRs are squash-merged, so your PR title becomes the commit message on <code>main</code>. Releases are cut automatically from those messages by <a href="https://semantic-release.gitbook.io/" class="external-link">semantic-release</a>, which means the PR title decides whether (and how) the version number changes. Please title your PR as <code>type(scope): summary</code>, for example <code>fix(football): place NCAA hashmarks at 60 ft</code>:</p>
+<p>PRs are squash-merged, so your PR title becomes the commit message on <code>main</code>. Merging does <strong>not</strong> release anything on its own. When the maintainer is ready to ship a version, they run the <code>release</code> workflow (Actions tab, “Run workflow” on <code>main</code>), and <a href="https://semantic-release.gitbook.io/" class="external-link">semantic-release</a> works out the next version from every commit message since the last release. That means the PR title decides whether (and how) the version number changes once the next release is cut. Please title your PR as <code>type(scope): summary</code>, for example <code>fix(football): place NCAA hashmarks at 60 ft</code>:</p>
 <ul><li><p><code>fix:</code> or <code>perf:</code> — a patch release (e.g. 2.4.0 to 2.4.1)</p></li>
 <li><p><code>feat:</code> — a minor release (e.g. 2.4.0 to 2.5.0)</p></li>
 <li><p><code>feat!:</code>, <code>fix!:</code>, or a <code>BREAKING CHANGE:</code> footer — a major release (e.g. 2.4.0 to 3.0.0). Use this only for changes that break existing user code</p></li>
 <li><p><code>docs:</code>, <code>test:</code>, <code>refactor:</code>, <code>ci:</code>, <code>build:</code>, <code>chore:</code> — no release</p></li>
 </ul><p>The scope is optional, but naming the sport (<code>basketball</code>, <code>lacrosse</code>, …) or area (<code>pkgdown</code>, <code>ci</code>, …) you changed is helpful.</p>
+<p>The highest-ranking change since the last release wins, so several merged PRs produce one version bump. The release workflow has a “dry run” option that previews the next version and notes without releasing. A GitHub release is separate from a CRAN release: the maintainer submits to CRAN by hand, and not every GitHub release is submitted.</p>
 <p>Because the release workflow handles versioning, please <strong>don’t</strong> change the <code>Version</code> field in <code>DESCRIPTION</code> or add a new version heading to <code>NEWS.md</code>. When a release is cut, the workflow bumps <code>DESCRIPTION</code>, adds the release notes to <code>NEWS.md</code>, tags the release, and comments on the PRs and issues it includes. If you’d like to describe your change in more detail than the PR title, add your notes under a <code># sportyR (development version)</code> heading at the top of <code>NEWS.md</code> (create the heading if it isn’t there). Those notes will be folded into the next release’s section.</p>
 </div>
 <div class="section level3">

@@ -254,10 +254,14 @@ README skips the first three:
 ### PR Titles and Releases
 
 PRs are squash-merged, so your PR title becomes the commit message on
-`main`. Releases are cut automatically from those messages by
-[semantic-release](https://semantic-release.gitbook.io/), which means
-the PR title decides whether (and how) the version number changes.
-Please title your PR as `type(scope): summary`, for example
+`main`. Merging does **not** release anything on its own. When the
+maintainer is ready to ship a version, they run the `release` workflow
+(Actions tab, “Run workflow” on `main`), and
+[semantic-release](https://semantic-release.gitbook.io/) works out the
+next version from every commit message since the last release. That
+means the PR title decides whether (and how) the version number changes
+once the next release is cut. Please title your PR as
+`type(scope): summary`, for example
 `fix(football): place NCAA hashmarks at 60 ft`:
 
 - `fix:` or `perf:` — a patch release (e.g. 2.4.0 to 2.4.1)
@@ -272,6 +276,12 @@ Please title your PR as `type(scope): summary`, for example
 
 The scope is optional, but naming the sport (`basketball`, `lacrosse`,
 …) or area (`pkgdown`, `ci`, …) you changed is helpful.
+
+The highest-ranking change since the last release wins, so several
+merged PRs produce one version bump. The release workflow has a “dry
+run” option that previews the next version and notes without releasing.
+A GitHub release is separate from a CRAN release: the maintainer submits
+to CRAN by hand, and not every GitHub release is submitted.
 
 Because the release workflow handles versioning, please **don’t** change
 the `Version` field in `DESCRIPTION` or add a new version heading to
