@@ -43,7 +43,7 @@ read the same data.
 
 ## Conventions
 
-- roxygen2 8.1.0 (`devtools::document()`); never hand-edit `man/` or
+- roxygen2 8.1.1 (`devtools::document()`); never hand-edit `man/` or
   `NAMESPACE`. Every exported fn needs `@return` and `@examples`;
   existing examples sit in `\dontrun{}`.
 - `README.Rmd` is the source; `devtools::build_readme()` renders

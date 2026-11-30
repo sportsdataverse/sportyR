@@ -2,6 +2,15 @@
 
 ## sportyR 2.4.6
 
+### Features
+
+- **flag football:** add
+  [`geom_flag_football()`](https://sportyR.sportsdataverse.org/reference/geom_flag_football.md)
+  with NFL FLAG (`"nfl_flag"`), IFAF 5 on 5 (`"ifaf"`) and 7 on 7
+  (`"ifaf7"`), and the four NFHS field diagrams (`"nfhs_a"` to
+  `"nfhs_d"`)
+  ([\#100](https://github.com/sportsdataverse/sportyR/issues/100))
+
 ### Bug Fixes
 
 - [`cani_color_league_features()`](https://sportyR.sportsdataverse.org/reference/cani_color_league_features.md)

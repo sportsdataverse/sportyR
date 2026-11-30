@@ -10,6 +10,8 @@ Functions that do the actual plotting of the surfaces
   : Draw Basketball Court
 - [`geom_curling()`](https://sportyR.sportsdataverse.org/reference/geom_curling.md)
   : Draw Curling Sheet
+- [`geom_flag_football()`](https://sportyR.sportsdataverse.org/reference/geom_flag_football.md)
+  : Draw Flag Football Field
 - [`geom_football()`](https://sportyR.sportsdataverse.org/reference/geom_football.md)
   : Draw Football Field
 - [`geom_hockey()`](https://sportyR.sportsdataverse.org/reference/geom_hockey.md)
