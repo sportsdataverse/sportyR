@@ -12,6 +12,9 @@ basketball:
 curling:
   - changed-files:
       - any-glob-to-any-file: ["R/*-curling.R", "tests/testthat/*-curling.R"]
+flag-football:
+  - changed-files:
+      - any-glob-to-any-file: ["R/*-flag-football.R", "tests/testthat/*-flag-football.R"]
 football:
   - changed-files:
       - any-glob-to-any-file: ["R/*-football.R", "tests/testthat/*-football.R"]

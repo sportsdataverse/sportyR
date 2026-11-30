@@ -29,8 +29,8 @@ package aims to make this easy regardless of sport needed to be plotted.
 
 This repository contains code necessary to draw scale versions of
 playing surfaces to visualize play-by-play data for baseball,
-basketball, curling, football, hockey, lacrosse, soccer, softball,
-tennis, and volleyball in **R**. For the **Python** version of this
+basketball, curling, flag football, football, hockey, lacrosse, soccer,
+softball, tennis, and volleyball in **R**. For the **Python** version of this
 package, click [here](https://github.com/sportsdataverse/sportypy). For
 the **JavaScript / TypeScript** version, see
 [`@sportsdataverse/sporty`](https://www.npmjs.com/package/@sportsdataverse/sporty)
@@ -204,61 +204,68 @@ is created, and is standardized by the primary units specified in their
 respective rule books. They are as follows (and any explanation is in
 parentheses):
 
-|   Sport    |              League              | Primary Plotting Unit |
-| :--------: | :------------------------------: | :-------------------: |
-|  Baseball  |          Little League           |         `ft`          |
-|  Baseball  |               MiLB               |         `ft`          |
-|  Baseball  |               MLB                |         `ft`          |
-|  Baseball  |               NCAA               |         `ft`          |
-|  Baseball  |        NFHS (High School)        |         `ft`          |
-|  Baseball  |               Pony               |         `ft`          |
-| Basketball |               FIBA               |          `m`          |
-| Basketball |               NBA                |         `ft`          |
-| Basketball |           NBA G League           |         `ft`          |
-| Basketball |               NCAA               |         `ft`          |
-| Basketball |               NFHS               |         `ft`          |
-| Basketball |               WNBA               |         `ft`          |
-|  Curling   |  WCF (World Curling Federation)  |         `ft`          |
-|  Football  |               CFL                |         `yd`          |
-|  Football  |               NCAA               |         `yd`          |
-|  Football  | NFHS11 (High School, 11 players) |         `yd`          |
-|  Football  |  NFHS6 (High School, 6 players)  |         `yd`          |
-|  Football  |  NFHS8 (High School, 8 players)  |         `yd`          |
-|  Football  |  NFHS9 (High School, 9 players)  |         `yd`          |
-|  Football  |               NFL                |         `yd`          |
-|   Hockey   |               AHL                |         `ft`          |
-|   Hockey   |               ECHL               |         `ft`          |
-|   Hockey   |               IIHF               |          `m`          |
-|   Hockey   |               NCAA               |         `ft`          |
-|   Hockey   |               NHL                |         `ft`          |
-|   Hockey   |               NWHL               |         `ft`          |
-|   Hockey   |               OHL                |         `ft`          |
-|   Hockey   |               PHF                |         `ft`          |
-|   Hockey   |               PWHL               |         `ft`          |
-|   Hockey   |              QMJHL               |         `ft`          |
-|   Hockey   |               USHL               |         `ft`          |
-|  Lacrosse  |              NCAAM               |         `yd`          |
-|  Lacrosse  |              NCAAW               |          `m`          |
-|  Lacrosse  |               NLL                |         `ft`          |
-|  Lacrosse  |               PLL                |         `yd`          |
-|  Lacrosse  |            USA Men’s             |         `yd`          |
-|  Lacrosse  |           USA Women’s            |          `m`          |
-|  Lacrosse  |          World Lacrosse          |         `ft`          |
-|   Soccer   |               EPL                |          `m`          |
-|   Soccer   |               FIFA               |          `m`          |
-|   Soccer   |               MLS                |         `yd`          |
-|   Soccer   |               NCAA               |         `yd`          |
-|   Soccer   |               NWSL               |         `yd`          |
-|  Softball  |               NCAA               |         `ft`          |
-|   Tennis   |               ATP                |         `ft`          |
-|   Tennis   |               ITA                |         `ft`          |
-|   Tennis   |               ITF                |         `ft`          |
-|   Tennis   |               NCAA               |         `ft`          |
-|   Tennis   |               USTA               |         `ft`          |
-|   Tennis   |               WTA                |         `ft`          |
-| Volleyball |               FIVB               |          `m`          |
-| Volleyball |               NCAA               |          `m`          |
-| Volleyball |          USA Volleyball          |          `m`          |
+|     Sport     |                    League                     | Primary Plotting Unit |
+|:-------------:|:---------------------------------------------:|:---------------------:|
+|   Baseball    |                 Little League                 |         `ft`          |
+|   Baseball    |                     MiLB                      |         `ft`          |
+|   Baseball    |                      MLB                      |         `ft`          |
+|   Baseball    |                     NCAA                      |         `ft`          |
+|   Baseball    |              NFHS (High School)               |         `ft`          |
+|   Baseball    |                     Pony                      |         `ft`          |
+|  Basketball   |                     FIBA                      |          `m`          |
+|  Basketball   |                      NBA                      |         `ft`          |
+|  Basketball   |                 NBA G League                  |         `ft`          |
+|  Basketball   |                     NCAA                      |         `ft`          |
+|  Basketball   |                     NFHS                      |         `ft`          |
+|  Basketball   |                     WNBA                      |         `ft`          |
+|    Curling    |        WCF (World Curling Federation)         |         `ft`          |
+| Flag Football |                 IFAF (5 on 5)                 |         `yd`          |
+| Flag Football |                 IFAF (7 on 7)                 |         `yd`          |
+| Flag Football |   NFHS Diagram 1 (High School, 80 x 40 yd)    |         `yd`          |
+| Flag Football |   NFHS Diagram 2 (High School, 100 x 40 yd)   |         `yd`          |
+| Flag Football | NFHS Diagram 3 (High School, 100 x 53 1/3 yd) |         `yd`          |
+| Flag Football | NFHS Diagram 4 (High School, 80 x 53 1/3 yd)  |         `yd`          |
+| Flag Football |                   NFL FLAG                    |         `yd`          |
+|   Football    |                      CFL                      |         `yd`          |
+|   Football    |                     NCAA                      |         `yd`          |
+|   Football    |       NFHS11 (High School, 11 players)        |         `yd`          |
+|   Football    |        NFHS6 (High School, 6 players)         |         `yd`          |
+|   Football    |        NFHS8 (High School, 8 players)         |         `yd`          |
+|   Football    |        NFHS9 (High School, 9 players)         |         `yd`          |
+|   Football    |                      NFL                      |         `yd`          |
+|    Hockey     |                      AHL                      |         `ft`          |
+|    Hockey     |                     ECHL                      |         `ft`          |
+|    Hockey     |                     IIHF                      |          `m`          |
+|    Hockey     |                     NCAA                      |         `ft`          |
+|    Hockey     |                      NHL                      |         `ft`          |
+|    Hockey     |                     NWHL                      |         `ft`          |
+|    Hockey     |                      OHL                      |         `ft`          |
+|    Hockey     |                      PHF                      |         `ft`          |
+|    Hockey     |                     PWHL                      |         `ft`          |
+|    Hockey     |                     QMJHL                     |         `ft`          |
+|    Hockey     |                     USHL                      |         `ft`          |
+|   Lacrosse    |                     NCAAM                     |         `yd`          |
+|   Lacrosse    |                     NCAAW                     |          `m`          |
+|   Lacrosse    |                      NLL                      |         `ft`          |
+|   Lacrosse    |                      PLL                      |         `yd`          |
+|   Lacrosse    |                   USA Men's                   |         `yd`          |
+|   Lacrosse    |                  USA Women's                  |          `m`          |
+|   Lacrosse    |                World Lacrosse                 |         `ft`          |
+|    Soccer     |                      EPL                      |          `m`          |
+|    Soccer     |                     FIFA                      |          `m`          |
+|    Soccer     |                      MLS                      |         `yd`          |
+|    Soccer     |                     NCAA                      |         `yd`          |
+|    Soccer     |                     NWSL                      |         `yd`          |
+|   Softball    |                     NCAA                      |         `ft`          |
+|    Tennis     |                      ATP                      |         `ft`          |
+|    Tennis     |                      ITA                      |         `ft`          |
+|    Tennis     |                      ITF                      |         `ft`          |
+|    Tennis     |                     NCAA                      |         `ft`          |
+|    Tennis     |                     USTA                      |         `ft`          |
+|    Tennis     |                      WTA                      |         `ft`          |
+|  Volleyball   |                     FIVB                      |          `m`          |
+|  Volleyball   |                     NCAA                      |          `m`          |
+|  Volleyball   |                USA Volleyball                 |          `m`          |
 
 However, since the data that is supplied may come in various units of
 measure, the plots are able to be generated in the data’s units. This is
@@ -396,6 +403,7 @@ general managers (and their sports) are:
   - [Ross Drucker](https://github.com/rossdrucker) - Baseball
   - [Ross Drucker](https://github.com/rossdrucker) - Basketball
   - [Ross Drucker](https://github.com/rossdrucker) - Curling
+  - [Ross Drucker](https://github.com/rossdrucker) - Flag Football
   - [Ross Drucker](https://github.com/rossdrucker) - Football
   - [Ross Drucker](https://github.com/rossdrucker) - Hockey
   - [Ross Drucker](https://github.com/rossdrucker) - Lacrosse

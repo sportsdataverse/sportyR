@@ -257,6 +257,7 @@ sport_feature_colors <- function(sport_name) {
     "baseball" = baseball_features_set_colors(),
     "basketball" = basketball_features_set_colors(),
     "curling" = curling_features_set_colors(),
+    "flag_football" = flag_football_features_set_colors(),
     "football" = football_features_set_colors(),
     "hockey" = hockey_features_set_colors(),
     "lacrosse" = lacrosse_features_set_colors(),

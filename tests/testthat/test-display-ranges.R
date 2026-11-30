@@ -41,6 +41,7 @@ test_that("every display range alias plots for every sport", {
     baseball = "mlb",
     basketball = "nba",
     curling = "wcf",
+    flag_football = "ifaf",
     football = "nfl",
     hockey = "nhl",
     lacrosse = "nll",

@@ -832,6 +832,224 @@
       }
     },
 
+    "flag_football": {
+      "custom": {
+        "field_units": "",
+
+        "field_length": 0.0,
+        "field_width": 0.0,
+        "endzone_length": 0.0,
+        "extra_apron_padding": 0.0,
+
+        "line_thickness": 0.0,
+        "boundary_line_thickness": 0.0,
+
+        "yard_line_to_sideline": 0.0,
+        "yard_line_distances": [],
+        "no_run_zone_distances": [],
+        "try_mark_distances": [],
+        "yard_tick_length": 0.0,
+        "number_distances": [],
+        "number_height": 0.0,
+        "number_width": 0.0,
+        "number_to_sideline": 0.0,
+
+        "try_mark_width": 0.0,
+
+        "no_run_dash_length": 0.0,
+        "no_run_dash_breaks": 0.0
+      },
+
+      "ifaf": {
+        "field_units": "yd",
+
+        "field_length": 50.0,
+        "field_width": 25.0,
+        "endzone_length": 10.0,
+        "extra_apron_padding": 5.0,
+
+        "line_thickness": 0.1111,
+        "boundary_line_thickness": 0.1111,
+
+        "yard_line_to_sideline": 0.1111,
+        "yard_line_distances": [10.0, 15.0, 20.0, 25.0],
+        "no_run_zone_distances": [5.0],
+        "try_mark_distances": [5.0, 10.0],
+        "yard_tick_length": 1.0,
+        "number_distances": [10.0, 20.0],
+        "number_height": 1.0,
+        "number_width": 2.0,
+        "number_to_sideline": 3.0,
+
+        "try_mark_width": 1.0,
+
+        "no_run_dash_length": 1.0,
+        "no_run_dash_breaks": 0.5
+      },
+
+      "ifaf7": {
+        "field_units": "yd",
+
+        "field_length": 50.0,
+        "field_width": 30.0,
+        "endzone_length": 10.0,
+        "extra_apron_padding": 5.0,
+
+        "line_thickness": 0.1111,
+        "boundary_line_thickness": 0.1111,
+
+        "yard_line_to_sideline": 0.1111,
+        "yard_line_distances": [10.0, 15.0, 20.0, 25.0],
+        "no_run_zone_distances": [5.0],
+        "try_mark_distances": [5.0, 10.0],
+        "yard_tick_length": 1.0,
+        "number_distances": [10.0, 20.0],
+        "number_height": 1.0,
+        "number_width": 2.0,
+        "number_to_sideline": 3.0,
+
+        "try_mark_width": 1.0,
+
+        "no_run_dash_length": 1.0,
+        "no_run_dash_breaks": 0.5
+      },
+
+      "nfl_flag": {
+        "field_units": "yd",
+
+        "field_length": 50.0,
+        "field_width": 30.0,
+        "endzone_length": 10.0,
+        "extra_apron_padding": 5.0,
+
+        "line_thickness": 0.1111,
+        "boundary_line_thickness": 0.1111,
+
+        "yard_line_to_sideline": 0.0,
+        "yard_line_distances": [25.0],
+        "no_run_zone_distances": [5.0, 20.0],
+        "try_mark_distances": [5.0, 10.0],
+        "yard_tick_length": 0.0,
+        "number_distances": [],
+        "number_height": 0.0,
+        "number_width": 0.0,
+        "number_to_sideline": 0.0,
+
+        "try_mark_width": 1.0,
+
+        "no_run_dash_length": 1.0,
+        "no_run_dash_breaks": 0.5
+      },
+
+      "nfhs_a": {
+        "field_units": "yd",
+
+        "field_length": 80.0,
+        "field_width": 40.0,
+        "endzone_length": 10.0,
+        "extra_apron_padding": 5.0,
+
+        "line_thickness": 0.1111,
+        "boundary_line_thickness": 0.1111,
+
+        "yard_line_to_sideline": 0.0,
+        "yard_line_distances": [20.0, 40.0],
+        "no_run_zone_distances": [],
+        "try_mark_distances": [],
+        "yard_tick_length": 0.0,
+        "number_distances": [],
+        "number_height": 0.0,
+        "number_width": 0.0,
+        "number_to_sideline": 0.0,
+
+        "try_mark_width": 1.0,
+
+        "no_run_dash_length": 1.0,
+        "no_run_dash_breaks": 0.5
+      },
+
+      "nfhs_b": {
+        "field_units": "yd",
+
+        "field_length": 100.0,
+        "field_width": 40.0,
+        "endzone_length": 10.0,
+        "extra_apron_padding": 5.0,
+
+        "line_thickness": 0.1111,
+        "boundary_line_thickness": 0.1111,
+
+        "yard_line_to_sideline": 0.0,
+        "yard_line_distances": [20.0, 40.0],
+        "no_run_zone_distances": [],
+        "try_mark_distances": [],
+        "yard_tick_length": 0.0,
+        "number_distances": [],
+        "number_height": 0.0,
+        "number_width": 0.0,
+        "number_to_sideline": 0.0,
+
+        "try_mark_width": 1.0,
+
+        "no_run_dash_length": 1.0,
+        "no_run_dash_breaks": 0.5
+      },
+
+      "nfhs_c": {
+        "field_units": "yd",
+
+        "field_length": 100.0,
+        "field_width": 53.3333,
+        "endzone_length": 10.0,
+        "extra_apron_padding": 5.0,
+
+        "line_thickness": 0.1111,
+        "boundary_line_thickness": 0.1111,
+
+        "yard_line_to_sideline": 0.0,
+        "yard_line_distances": [20.0, 40.0],
+        "no_run_zone_distances": [],
+        "try_mark_distances": [],
+        "yard_tick_length": 0.0,
+        "number_distances": [],
+        "number_height": 0.0,
+        "number_width": 0.0,
+        "number_to_sideline": 0.0,
+
+        "try_mark_width": 1.0,
+
+        "no_run_dash_length": 1.0,
+        "no_run_dash_breaks": 0.5
+      },
+
+      "nfhs_d": {
+        "field_units": "yd",
+
+        "field_length": 80.0,
+        "field_width": 53.3333,
+        "endzone_length": 10.0,
+        "extra_apron_padding": 5.0,
+
+        "line_thickness": 0.1111,
+        "boundary_line_thickness": 0.1111,
+
+        "yard_line_to_sideline": 0.0,
+        "yard_line_distances": [20.0, 40.0],
+        "no_run_zone_distances": [],
+        "try_mark_distances": [],
+        "yard_tick_length": 0.0,
+        "number_distances": [],
+        "number_height": 0.0,
+        "number_width": 0.0,
+        "number_to_sideline": 0.0,
+
+        "try_mark_width": 1.0,
+
+        "no_run_dash_length": 1.0,
+        "no_run_dash_breaks": 0.5
+      }
+    },
+
     "football": {
         "custom": {
           "field_units": "",
