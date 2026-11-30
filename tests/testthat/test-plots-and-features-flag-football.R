@@ -211,3 +211,47 @@ test_that(
     expect_equal(panel$y.range, c(-15, 15), tolerance = 1e-6)
   }
 )
+
+test_that("markings centered on midfield are drawn once", {
+  extents <- layer_extents(geom_flag_football("nfl_flag"))
+
+  # The midfield line is its own reflection, so it must not be drawn twice. A
+  # second copy would deepen the line when its color is translucent
+  is_midfield_line <- abs(extents$x_min + 0.1111 / 2) < 1e-4 &
+    abs(extents$x_max - 0.1111 / 2) < 1e-4 &
+    abs(extents$y_min + 15) < 1e-6 &
+    abs(extents$y_max - 15) < 1e-6
+  expect_equal(sum(is_midfield_line), 1)
+})
+
+test_that("yard ticks and numbers follow yards for fields in other units", {
+  # The IFAF field with every dimension written in feet
+  feet <- rapply(
+    surface_dimensions$flag_football$ifaf,
+    function(x) x * 3,
+    classes = "numeric",
+    how = "replace"
+  )
+  feet$field_units <- "ft"
+
+  yards <- geom_flag_football("ifaf")
+  from_feet <- geom_flag_football(
+    "custom",
+    field_updates = feet,
+    field_units = "yd"
+  )
+
+  # One tick per yard, not per foot, so the plots have the same layers
+  expect_equal(length(from_feet$layers), length(yards$layers))
+  expect_equal(layer_extents(from_feet), layer_extents(yards))
+
+  # The numbers still read in yards
+  number_labels <- function(plot) {
+    unlist(lapply(plot$layers, function(layer) {
+      if (is.data.frame(layer$data) && "marking" %in% names(layer$data)) {
+        layer$data$marking
+      }
+    }))
+  }
+  expect_equal(number_labels(from_feet), number_labels(yards))
+})
