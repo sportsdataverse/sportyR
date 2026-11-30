@@ -1,6 +1,7 @@
 <!--
 Title this PR with a Conventional Commit, e.g. `fix(football): place NCAA hashmarks at 60 ft`.
-PRs are squash-merged, so the title decides the release: `fix:` = patch, `feat:` = minor,
+PRs are squash-merged, and merging does not release by itself. The title decides the version
+bump when the maintainer next runs the release workflow: `fix:` = patch, `feat:` = minor,
 `!` = major, and `docs:`, `test:`, `ci:`, `chore:`, etc. don't release.
 See CONTRIBUTING.md for details.
 -->

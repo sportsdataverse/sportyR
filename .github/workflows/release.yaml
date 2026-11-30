@@ -1,4 +1,6 @@
-# Cuts a semantic-versioned release whenever commits land on main.
+# Cuts a semantic-versioned release when it is run by hand ("Run workflow" in
+# the Actions tab, on main). Merging to main does not release, so fixes and
+# features can be batched into one version.
 #
 # semantic-release reads the conventional-commit messages since the last tag:
 #   - fix: / perf:                 -> patch release
@@ -21,15 +23,19 @@
 #      with that environment's deployment branches limited to main so the
 #      secrets can't be used from a manual run on another branch
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview the next version and release notes without releasing
+        type: boolean
+        default: false
 
 name: release
 
-# Never run two releases at once; queue rather than cancel so no merge is skipped
+# Never run two releases at once; queue rather than cancel. Dry runs and runs
+# from other branches get their own group, so they can't replace a queued release
 concurrency:
-  group: release
+  group: release-${{ github.ref }}-${{ inputs.dry_run }}
   cancel-in-progress: false
 
 permissions:
@@ -39,8 +45,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     environment: releases
-    # The release commit itself carries [skip ci], but guard against loops anyway
-    if: "!startsWith(github.event.head_commit.message, 'chore(release):')"
+    # Only release from main; a manual run on another branch does nothing
+    if: github.ref == 'refs/heads/main'
     steps:
       - name: Create GitHub App token
         id: app-token
@@ -80,9 +86,10 @@ jobs:
           GIT_AUTHOR_EMAIL: ${{ steps.bot.outputs.email }}
           GIT_COMMITTER_NAME: ${{ steps.bot.outputs.name }}
           GIT_COMMITTER_EMAIL: ${{ steps.bot.outputs.email }}
+        # Passing --dry-run only when requested; an empty expansion adds no flag
         run: >
           npx --yes
           -p semantic-release@25.0.9
           -p @semantic-release/git@11.0.1
           -p conventional-changelog-conventionalcommits@9.3.1
-          semantic-release
+          semantic-release ${{ inputs.dry_run && '--dry-run' || '' }}
