@@ -206,6 +206,17 @@ geom_flag_football <- function(league,
     to_unit = field_units,
     surface = "field"
   )
+
+  # Yard lines, ticks and numbers are marked every yard, whatever units a custom
+  # field's dimensions are given in. Custom fields without units have no yards
+  # to convert from, and mark one unit as one yard
+  parameter_units <- field_params$field_units %or% ""
+  yards_per_unit <- if (nzchar(parameter_units)) {
+    unit_conversion_factor(from_unit = parameter_units, to_unit = "yd")
+  } else {
+    1
+  }
+
   x_trans <- x_trans / unit_factor
   y_trans <- y_trans / unit_factor
   if (!is.null(xlims)) {
@@ -239,7 +250,8 @@ geom_flag_football <- function(league,
                                x_anchor = 0,
                                y_anchor = 0,
                                reflect_y = FALSE,
-                               outline = FALSE) {
+                               outline = FALSE,
+                               reflect_x = TRUE) {
     add_feature(
       plot,
       x_anchor = x_anchor,
@@ -247,13 +259,17 @@ geom_flag_football <- function(league,
       feature_df = feature,
       feature_color = color,
       feature_outline_color = if (outline) color else "#ffffff00",
-      reflect_x = TRUE,
+      reflect_x = reflect_x,
       reflect_y = reflect_y,
       x_trans = x_trans,
       y_trans = y_trans,
       rotation = rotation
     )
   }
+
+  # A feature centered on midfield is its own reflection, so reflecting it would
+  # draw a second polygon on top of the first. That deepens a translucent color
+  off_midfield <- function(x_anchor) abs(x_anchor) > 1e-9
 
   #### Field Apron ####
   field_plot <- add_flag_feature(
@@ -314,7 +330,8 @@ geom_flag_football <- function(league,
       field_plot,
       field_features$yard_line,
       feature_colors$yard_line,
-      x_anchor = half_length - distance
+      x_anchor = half_length - distance,
+      reflect_x = off_midfield(half_length - distance)
     )
   }
 
@@ -322,14 +339,18 @@ geom_flag_football <- function(league,
   # One tick at every yard along each sideline and along the longitudinal axis
   # (only for leagues that specify a tick length)
   if (tick_length > 0) {
-    for (distance in seq_len(floor(half_length))) {
+    # One tick every yard, converted to the units the dimensions are given in
+    tick_distances <- seq_len(floor(half_length * yards_per_unit)) /
+      yards_per_unit
+    for (distance in tick_distances) {
       field_plot <- add_flag_feature(
         field_plot,
         field_features$yard_tick,
         feature_colors$yard_tick,
         x_anchor = half_length - distance,
         y_anchor = (field_width / 2) - yard_line_gap - tick_length,
-        reflect_y = TRUE
+        reflect_y = TRUE,
+        reflect_x = off_midfield(half_length - distance)
       )
       field_plot <- add_flag_feature(
         field_plot,
@@ -337,7 +358,7 @@ geom_flag_football <- function(league,
         feature_colors$yard_tick,
         x_anchor = half_length - distance,
         y_anchor = -tick_length / 2,
-        reflect_y = TRUE
+        reflect_x = off_midfield(half_length - distance)
       )
     }
   }
@@ -368,7 +389,7 @@ geom_flag_football <- function(league,
           x_max = max(number_box$x),
           y_min = min(number_box$y),
           y_max = max(number_box$y),
-          marking = as.character(round(distance))
+          marking = as.character(round(distance * yards_per_unit))
         )
 
         # An invisible polygon over the box keeps it part of the plot's extent
@@ -407,7 +428,8 @@ geom_flag_football <- function(league,
         feature_colors$no_run_zone_line,
         x_anchor = half_length - distance,
         y_anchor = dash_center,
-        reflect_y = TRUE
+        reflect_y = abs(dash_center) > 1e-9,
+        reflect_x = off_midfield(half_length - distance)
       )
     }
   }
@@ -418,7 +440,8 @@ geom_flag_football <- function(league,
       field_plot,
       field_features$try_mark,
       feature_colors$try_mark,
-      x_anchor = half_length - distance
+      x_anchor = half_length - distance,
+      reflect_x = off_midfield(half_length - distance)
     )
   }
 
