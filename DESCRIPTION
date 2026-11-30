@@ -38,4 +38,4 @@ URL: https://sportyR.sportsdataverse.org/, https://github.com/sportsdataverse/sp
 BugReports: https://github.com/sportsdataverse/sportyR/issues
 VignetteBuilder: knitr
 SystemRequirements: pandoc (>= 1.12.3), pandoc-citeproc
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
