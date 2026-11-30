@@ -88,6 +88,33 @@ test_that(
   }
 )
 
+test_that("cani_color_league_features() works for every sport and league", {
+  # Every sport-league pair, so that each sport's branch of the feature lookup
+  # is used. A league shared by several sports needs the sport name, while any
+  # other league does not
+  for (sport in names(surface_dimensions)) {
+    for (league in setdiff(names(surface_dimensions[[sport]]), "custom")) {
+      # The message names the league and sport, and lists every feature that
+      # the sport's own color function defines
+      feature_names <- names(get(paste0(sport, "_features_set_colors"))())
+      message <- capture_messages(cani_color_league_features(league, sport))
+      expect_match(
+        message,
+        paste0("color for ", toupper(league), " ", sport, ":"),
+        fixed = TRUE,
+        info = paste(sport, league)
+      )
+      for (feature_name in feature_names) {
+        expect_match(
+          message,
+          paste0("\n", feature_name, "\n|\n", feature_name, "$"),
+          info = paste(sport, league, feature_name)
+        )
+      }
+    }
+  }
+})
+
 test_that("cani_color_league_features() returns error with bad league", {
   # Test to make sure that proper error messages are returned when a bad league
   # code is supplied
@@ -109,5 +136,20 @@ test_that("cani_plot_sport() returns correct message for a one-league sport", {
       "A plot for curling can be created via the geom_curling() function ",
       "for the following league: WCF"
     )
+  )
+})
+
+test_that("sport_feature_colors() returns NULL for an unsupported sport", {
+  expect_null(sport_feature_colors("not_a_sport"))
+})
+
+test_that("cani_color_league_features() ignores the case of the sport", {
+  expect_message(
+    cani_color_league_features("NCAA", "Basketball"),
+    "NCAA basketball"
+  )
+  expect_equal(
+    names(sport_feature_colors("BASEBALL")),
+    names(sport_feature_colors("baseball"))
   )
 })

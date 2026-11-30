@@ -1,3 +1,9 @@
+# sportyR (development version)
+
+## Bug Fixes
+
+* `cani_color_league_features()` now works for curling and volleyball leagues, and ignores the case of `sport_name`.
+
 # sportyR 2.4.5
 
 ## Bug Fixes

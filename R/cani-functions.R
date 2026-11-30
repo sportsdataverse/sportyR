@@ -243,6 +243,31 @@ cani_plot_sport <- function(sport_code) {
   }
 }
 
+#' Get the Feature Colors for a Sport
+#'
+#' @param sport_name The name of the sport (case-insensitive)
+#'
+#' @return The named list of feature colors for the sport, or \code{NULL} if
+#'   the sport is not supported
+#'
+#' @noRd
+sport_feature_colors <- function(sport_name) {
+  switch(
+    tolower(sport_name),
+    "baseball" = baseball_features_set_colors(),
+    "basketball" = basketball_features_set_colors(),
+    "curling" = curling_features_set_colors(),
+    "football" = football_features_set_colors(),
+    "hockey" = hockey_features_set_colors(),
+    "lacrosse" = lacrosse_features_set_colors(),
+    "soccer" = soccer_features_set_colors(),
+    "softball" = softball_features_set_colors(),
+    "tennis" = tennis_features_set_colors(),
+    "volleyball" = volleyball_features_set_colors(),
+    NULL
+  )
+}
+
 #' Can I Color a League Feature?
 #'
 #' Check to see what features of a surface can be colored
@@ -331,16 +356,11 @@ cani_color_league_features <- function(league_code, sport_name = NULL) {
     ]
 
     # Get the features
-    feature_names <- switch(
-      sport_name,
-      "baseball" = baseball_features_set_colors(),
-      "basketball" = basketball_features_set_colors(),
-      "football" = football_features_set_colors(),
-      "hockey" = hockey_features_set_colors(),
-      "lacrosse" = lacrosse_features_set_colors(),
-      "soccer" = soccer_features_set_colors(),
-      "softball" = softball_features_set_colors(),
-      "tennis" = tennis_features_set_colors(),
+    feature_names <- sport_feature_colors(sport_name)
+
+    # Every supported sport has colors, so this cannot be reached
+    # nocov start
+    if (is.null(feature_names)) {
       stop(
         glue::glue(
           "Sorry, {toupper(league_code)} is not a viable league to plot ",
@@ -349,7 +369,8 @@ cani_color_league_features <- function(league_code, sport_name = NULL) {
           "package"
         )
       )
-    )
+    }
+    # nocov end
 
     # Get the names of the features
     feature_names <- names(feature_names)
@@ -369,16 +390,11 @@ cani_color_league_features <- function(league_code, sport_name = NULL) {
       ]
       if (tolower(sport_name) %in% league_sports) {
         # Get the features
-        feature_names <- switch(
-          sport_name,
-          "baseball" = baseball_features_set_colors(),
-          "basketball" = basketball_features_set_colors(),
-          "football" = football_features_set_colors(),
-          "hockey" = hockey_features_set_colors(),
-          "lacrosse" = lacrosse_features_set_colors(),
-          "soccer" = soccer_features_set_colors(),
-          "softball" = softball_features_set_colors(),
-          "tennis" = tennis_features_set_colors(),
+        feature_names <- sport_feature_colors(sport_name)
+
+        # Every supported sport has colors, so this cannot be reached
+        # nocov start
+        if (is.null(feature_names)) {
           stop(
             glue::glue(
               "Sorry, {tolower(sport_name)} is not a viable sport to plot ",
@@ -388,7 +404,8 @@ cani_color_league_features <- function(league_code, sport_name = NULL) {
               "the package"
             )
           )
-        )
+        }
+        # nocov end
 
         # Get the names of the features
         feature_names <- names(feature_names)
