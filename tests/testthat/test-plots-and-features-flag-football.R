@@ -38,22 +38,38 @@ test_that(
   }
 )
 
+# The x and y ranges of the panel a plot is drawn in
+panel_ranges <- function(plot) {
+  ggplot2::ggplot_build(plot)$layout$panel_params[[1]]
+}
+
 test_that(
   "geom_flag_football() handles display ranges, rotation and units", {
-    expect_true(
-      inherits_ggplot(
-        geom_flag_football("nfl_flag", display_range = "offense", rotation = 90)
-      )
+    # Rotating a quarter turn swaps the extent of the x and y axes. The
+    # offensive half field is symmetric about y = 0, so the swap is exact
+    upright <- panel_ranges(
+      geom_flag_football("nfl_flag", display_range = "offense")
     )
-    expect_true(
-      inherits_ggplot(
-        geom_flag_football("ifaf7", display_range = "in_bounds_only",
-                           field_units = "m")
-      )
+    rotated <- panel_ranges(
+      geom_flag_football("nfl_flag", display_range = "offense", rotation = 90)
     )
-    expect_true(
-      inherits_ggplot(geom_flag_football("nfhs_c", field_units = "ft"))
+    expect_equal(rotated$x.range, upright$y.range, tolerance = 1e-6)
+    expect_equal(rotated$y.range, upright$x.range, tolerance = 1e-6)
+
+    # Requesting feet scales every extent of the plot by 3 from yards
+    in_yards <- panel_ranges(geom_flag_football("nfhs_c"))
+    in_feet <- panel_ranges(geom_flag_football("nfhs_c", field_units = "ft"))
+    expect_equal(in_feet$x.range, in_yards$x.range * 3, tolerance = 1e-6)
+    expect_equal(in_feet$y.range, in_yards$y.range * 3, tolerance = 1e-6)
+
+    # The in-bounds range is smaller than the full range, in any units
+    in_bounds <- panel_ranges(
+      geom_flag_football("ifaf7", display_range = "in_bounds_only",
+                         field_units = "m")
     )
+    full <- panel_ranges(geom_flag_football("ifaf7", field_units = "m"))
+    expect_lt(diff(in_bounds$x.range), diff(full$x.range))
+    expect_lt(diff(in_bounds$y.range), diff(full$y.range))
   }
 )
 
@@ -211,6 +227,19 @@ test_that(
     expect_equal(panel$y.range, c(-15, 15), tolerance = 1e-6)
   }
 )
+
+test_that("a custom flag football field without units marks yards by unit", {
+  # The IFAF field with its units left out, and no units requested either
+  dimensions <- surface_dimensions$flag_football$ifaf
+  dimensions$field_units <- NULL
+
+  unitless <- geom_flag_football("custom", field_updates = dimensions)
+  in_yards <- geom_flag_football("ifaf")
+
+  # Reading one unit as one yard draws the same field as the IFAF field in yards
+  expect_equal(length(unitless$layers), length(in_yards$layers))
+  expect_equal(layer_extents(unitless), layer_extents(in_yards))
+})
 
 test_that("markings centered on midfield are drawn once", {
   extents <- layer_extents(geom_flag_football("nfl_flag"))
